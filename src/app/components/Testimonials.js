@@ -5,7 +5,7 @@ const testimonials = [
     initials: "SM",
     tour: "Great Migration Safari",
     comment:
-      "Witnessing thousands of wildebeest cross the Mara River was the most breathtaking thing I've ever seen. VoiceX Tours positioned us perfectly — it was beyond words!",
+      "Witnessing thousands of wildebeest cross the Mara River was the most breathtaking thing I've ever seen. Panaromic safaris positioned us perfectly — it was beyond words!",
   },
   {
     name: "James Oduya",
@@ -13,7 +13,7 @@ const testimonials = [
     initials: "JO",
     tour: "Diani & Lamu Coast",
     comment:
-      "Diani Beach was absolutely stunning, and Lamu's old town felt like stepping back in time. VoiceX arranged everything seamlessly — from dhow cruises to fresh seafood spots.",
+      "Diani Beach was absolutely stunning, and Lamu's old town felt like stepping back in time. PAnaromic  arranged everything seamlessly — from dhow cruises to fresh seafood spots.",
   },
   {
     name: "Emma van der Berg",

@@ -22,7 +22,7 @@ export default function Navbar() {
             <span className="text-amber-500 m">Safaris</span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-8">
+          {/* <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -32,7 +32,7 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-          </div>
+          </div> */}
 
           <div className="hidden lg:flex items-center gap-3">
             <Link

@@ -13,7 +13,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata = {
-  title: "VoiceX Tour Safaris — Discover the Wild Beauty of Kenya",
+  title: "Panaromic Safaris — Discover the Wild Beauty of Kenya",
   description: "Handcrafted Kenyan safari and travel experiences. Explore the Masai Mara, Diani Beach, Amboseli, Lamu and more with expert local guides.",
 };
 
