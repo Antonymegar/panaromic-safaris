@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 
 const navLinks = [
@@ -9,6 +9,87 @@ const navLinks = [
   { label: "About", href: "/" },
   { label: "Contact", href: "/" },
 ];
+
+const bookingOptions = [
+  {
+    label: "Email",
+    href:"mailto:info@panaromicsafaris.co.ke",
+    icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+  },
+  {
+    label: "Facebook",
+    href: "https://web.facebook.com/profile.php?id=61593066407012",
+    icon: "M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/panaromicsafaris/",
+    icon: "M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01M6.5 6.5A11.5 11.5 0 002 12a11.5 11.5 0 004.5 9h11A11.5 11.5 0 0022 12a11.5 11.5 0 00-4.5-9h-11z",
+  },
+];
+
+function BookNowDropdown({ mobile = false, onSelect }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (ref.current && !ref.current.contains(e.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div className={`relative ${mobile ? "w-full" : ""}`} ref={ref}>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className={`bg-teal-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-teal-800 transition-colors flex items-center justify-center gap-2 ${
+          mobile ? "w-full" : ""
+        }`}
+      >
+        Book Now
+        <svg
+          className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      {open && (
+        <div
+          className={`absolute ${
+            mobile ? "left-0 right-0" : "right-0"
+          } mt-2 w-full sm:w-48 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden z-10`}
+        >
+          {bookingOptions.map((opt) => (
+            <a
+              key={opt.label}
+              href={opt.href}
+              target={opt.label === "Email" ? undefined : "_blank"}
+              rel={opt.label === "Email" ? undefined : "noopener noreferrer"}
+              onClick={() => {
+                setOpen(false);
+                onSelect?.();
+              }}
+              className="flex items-center gap-3 px-4 py-3 text-sm text-gray-600 hover:bg-gray-50 hover:text-teal-700 transition-colors"
+            >
+              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={opt.icon} />
+              </svg>
+              {opt.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,12 +116,7 @@ export default function Navbar() {
           </div> */}
 
           <div className="hidden lg:flex items-center gap-3">
-            <Link
-              href="/#"
-              className="bg-teal-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-teal-800 transition-colors"
-            >
-              Book Now
-            </Link>
+            <BookNowDropdown />
           </div>
 
           <button
@@ -70,12 +146,9 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/"
-              className="bg-teal-700 text-white px-5 py-2.5 rounded-full font-semibold text-center hover:bg-teal-800 mx-2"
-            >
-              Book Now
-            </Link>
+            <div className="px-2">
+              <BookNowDropdown mobile onSelect={() => setMenuOpen(false)} />
+            </div>
           </div>
         )}
       </div>
