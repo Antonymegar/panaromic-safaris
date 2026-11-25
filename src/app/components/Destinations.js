@@ -22,13 +22,13 @@ const destinations = [
   },
   {
     name: "Lamu Island, Coast",
-    image: "https://images.unsplash.com/photo-1499678329028-101435549a4e?w=700&q=80",
+    image: "/lamu.jpg",
     tours: 14,
     badge: "New",
   },
   {
     name: "Mt. Kenya, Central",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80",
+    image: "/Mt.Kenya.jpg",
     tours: 16,
     badge: "",
   },

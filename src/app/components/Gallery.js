@@ -25,7 +25,7 @@ const galleryImages = [
     tall: false,
   },
   {
-    src: "https://images.unsplash.com/photo-1499678329028-101435549a4e?w=1200&q=85",
+    src: "/lamu.jpg",
     alt: "Crystal-clear turquoise waters off Lamu Island",
     tall: false,
   },

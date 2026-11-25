@@ -5,6 +5,7 @@ import PopularTours from "./components/PopularTours";
 import StatsSection from "./components/StatsSection";
 import AboutSection from "./components/AboutSection";
 import Testimonials from "./components/Testimonials";
+import Partners from "./components/Partners";
 import Gallery from "./components/Gallery";
 import CTABanner from "./components/CTABanner";
 import Footer from "./components/Footer";
@@ -21,6 +22,7 @@ export default function Home() {
         <AboutSection />
         <Testimonials />
         <Gallery />
+        <Partners/>
         <CTABanner />
       </main>
       <Footer />
