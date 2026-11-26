@@ -1,8 +1,8 @@
 const partners = [
   {
-    name: "Mara Conservancy",
-    src: "/profitablehospitality.png",
-    alt: "Mara Conservancy logo",
+    name: "Vacation Rides",
+    src: "/Vacationrides.png",
+    alt: "Vacation Rides logo",
     href: "https://www.profitablehospitality.co.ke/",
   },
  
